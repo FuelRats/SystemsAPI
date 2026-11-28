@@ -412,6 +412,7 @@ def main(argv=None):
                                     transaction.abort()
                                 except KeyError as e:
                                     print(f"Invalid key in station data: {e}")
+                                    transaction.abort()
                                 except IntegrityError:
                                     failstation = failstation + 1
                                     transaction.abort()
