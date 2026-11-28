@@ -418,6 +418,9 @@ def main(argv=None):
                                     transaction.abort()
                                 except StaleDataError as e:
                                     print(f"Stale data error for {data['StationName']} in system {data['StarSystem']}: {str(e)}")
+                                    # Clear the failed transaction first, or the session stays detached from the
+                                    # transaction manager and later aborts leave its dirty objects behind.
+                                    transaction.abort()
 
                                     if "expected to update" in str(e) and "were matched" in str(e):
                                         try:
