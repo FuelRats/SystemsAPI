@@ -1,8 +1,8 @@
 # SystemsAPI: one image for the web app (pserve) and the EDDN ingester.
 # Build context: this directory (systems_api/). Config comes from /data at run time;
 # deploy/compose.yml runs it with host networking and an init process (see deploy/README.md).
-# python:3.12-slim (3.12.16-slim-trixie, pip 25.0.1), multi-arch index digest read 2026-11-12 (same as JIRAAnnouncer and FIDO).
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+# python:3.12-slim (3.12.16-slim-trixie, pip 25.0.1), multi-arch index digest read 2026-12-25 (same as JIRAAnnouncer and FIDO).
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_ROOT_USER_ACTION=ignore
 WORKDIR /app
 COPY requirements.txt .
